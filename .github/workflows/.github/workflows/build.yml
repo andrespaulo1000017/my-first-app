@@ -1,0 +1,21 @@
+name: Build My App
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Java
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+    - name: Grant Permission
+      run: chmod +x gradlew
+    - name: Build APK
+      run: ./gradlew assembleDebug
+    - name: Save APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: MyScreenAIApp
+        path: app/build/outputs/apk/debug/*.apk
